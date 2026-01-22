@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<project name="Reverse Engineer Your Database" default="default" basedir=".">
+   
+    <!-- The common classpath depends on the current environment -->
+    <path id="lib.class.path">
+        <pathelement location="."/>       
+        <pathelement location="src"/>       
+        <fileset dir="lib" includes="*.jar"/>
+    </path>
+   
+    <path id="toolslib">
+        <path location="lib/hibernate-tools.jar" />
+        <path location="lib/hibernate3.jar" />
+        <path location="lib/freemarker.jar" />
+        <path location="lib/freemarker-2.3.14.jar" />
+        <path location="lib/jt400.jar" />
+        <path location="lib/ojdbc14.jar" />
+	  <path location="lib/middlegen-2.1.jar" />
+	  <path location="lib/hibernate-tools(2).jar" />
+	  <path location="lib/spring-hibernate3.jar" />
+	  <path location="lib/*.jar" />
+
+
+    </path> 
+
+   
+         <taskdef
+         name="middlegen"
+         classname="middlegen.MiddlegenTask"
+         classpathref="lib.class.path"
+      />
+   
+    <taskdef name="hibernatetool"
+             classname="org.hibernate.tool.ant.HibernateToolTask"
+             classpathref="lib.class.path"
+             
+            
+             />
+   
+    <target name="clean">
+        <!--delete dir="dao" />       
+        <delete dir="model" /-->       
+               
+        <mkdir dir="dao"/>
+        <mkdir dir="model"/>
+    </target>
+
+    <target name="middlegen" depends="clean" description="creates Hibernate mapping files from database metadata">
+        <middlegen
+           appname="AttendanceManagement"
+           gui="true"
+           databaseurl="jdbc:oracle:thin:@abc-pc:1521:XE"      
+           driver="oracle.jdbc.driver.OracleDriver"
+           username="Kalyan"
+           password="admin"
+	     schema="Kalyan"
+	     	
+		>
+            <!-- Optionally declare table elements -->  
+            
+            <table name="ADMIN" />
+	    <table name="ATTENDANCE" />
+	    <table name="STUDENT" />
+	    <table name="SUBJECT" />
+	    <table name="TEACHER" />
+
+            <!-- Optionally declare many2many elements -->
+            <!-- One or more plugins -->
+            <!-- Hibernate Plugin -->
+             <hibernate
+                destination="src" 
+                package  = "model"
+                javaTypeMapper="middlegen.plugins.hibernate.HibernateJavaTypeMapper"
+                genXDocletTags="false">                
+                <hibernateDAO />
+            </hibernate>           
+        </middlegen>
+       
+    </target>
+
+    <target name="hbm2cfgxml" description="Generate hibernate.cfg.xml from hibernate.properties and hbm.xml files" depends="middlegen">              
+            <hibernatetool destdir="cfg">
+                <configuration propertyfile="cfg/hibernate.properties">
+                    <fileset dir="cfg">
+                        <include name="**/*.hbm.xml"/>
+                    </fileset>
+                 </configuration>
+               
+                <hbm2cfgxml destdir="model/cfg/"/>           
+            </hibernatetool>
+    </target>
+    
+    
+    <target name="hbm2java" description="Generate POJOs from .hbm files." depends="hbm2cfgxml">              
+        <hibernatetool destdir="model">
+            	<configuration configurationfile="model/cfg/hibernate.cfg.xml"/>
+            <hbm2java />           
+        </hibernatetool>
+    </target>
+   
+    <target name="plugin" description="Generate DAOs">              
+        <hibernatetool destdir="dao">           
+            	<configuration configurationfile="model/cfg/hibernate.cfg.xml"/>
+            <hbm2dao />
+        </hibernatetool>
+    </target>
+   
+    <target name="cleanup" description="Moves DAOs to dao package">              
+        <move todir="dao">
+            <fileset dir="dao" 
+	includes="*DAO.java" />
+        </move>
+       
+        <replaceregexp
+                match='package dao;'  
+                replace =' package temp;'
+                byline="true">
+            <fileset dir="dao" includes="*.java" />
+        </replaceregexp>               
+
+    </target>
+   
+    <target name="default" depends="hbm2java, cleanup" />
+<!--xmi fileprefix="${name}" package="${name}" format="poseidon"
+            destination="${build.xmi.dir}" generateaccessors="true">
+            <classdiagram name="All Classes">
+            	<table name="ADMIN" />
+		<table name="ATTENDANCE" />
+		<table name="STUDENT" />
+		<table name="SUBJECT" />
+	    	<table name="TEACHER" />
+            	</classdiagram>           
+            
+         </xmi-->
+
+
+</project>

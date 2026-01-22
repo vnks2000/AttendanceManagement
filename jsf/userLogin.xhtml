@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+	<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ice="http://www.icesoft.com/icefaces/component">
+    <h:head>
+            <ice:outputStyle href="../css/xp/xp.css"/>
+         <ice:outputStyle href="../css/calendar-tas.css"/>
+
+        <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+	<title>Attendance Management LOGIN Page!</title>
+	<title></title>
+        </h:head>
+
+	<h:body>
+
+		Please Login In!
+		<br></br>
+
+
+		<h:form id="loginForm" rendered="true">
+
+		<h:messages style="color:red"></h:messages>
+				<br>
+				</br>
+			<h:outputLabel rendered="true" for="userName">
+				<h:outputText value="User Name:" />
+			</h:outputLabel>
+			<ice:inputText  value="#{userBean.userName}" rendered="true"
+				 validator="#{userBean.validateSelectField}" required="true" id="userName"  >
+			<f:converter converterId="noNullStringConvertor" />
+			</ice:inputText>
+			<br />
+			<h:outputLabel rendered="true">
+				<h:outputText value="Password:" />
+			</h:outputLabel>
+			<ice:inputSecret value="#{userBean.password}" rendered="true"
+				validator="#{userBean.validateSelectField}" required="true" redisplay="false" id="password" >
+				<f:converter converterId="noNullStringConvertor" />
+			</ice:inputSecret>
+			<br />
+
+
+			<ice:selectOneMenu binding="#{userBean.item}"
+					valueChangeListener="#{userBean.itemsListener}" partialSubmit="true" >
+				<f:selectItems value="#{userBean.items}" />
+			</ice:selectOneMenu>
+
+			<br >
+			</br>
+
+			<ice:commandButton  value="LOGIN" rendered="true"
+					 action="#{userBean.loginUser}" >
+			</ice:commandButton>
+			<ice:commandButton value="CLEAR" action="#{userBean.clear}"></ice:commandButton>
+			<br>
+			</br>
+					<!--<br>
+					<ice:commandLink id="submit" value="Forgot Password"
+						action="#{userBean.forgotPassword}" immediate="true">
+					</ice:commandLink>
+
+			-->
+
+			</h:form>
+
+	</h:body>
+	</html>
+<!--	</f:view>-->
+

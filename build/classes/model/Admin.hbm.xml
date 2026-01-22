@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 2.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-2.0.dtd" >
+    
+<hibernate-mapping>
+<!-- 
+    Created by the Middlegen Hibernate plugin 2.1
+
+    http://boss.bekk.no/boss/middlegen/
+    http://www.hibernate.org/
+-->
+
+<class 
+    name="model.Admin" 
+    table="ADMIN"
+>
+
+    <composite-id>
+        <key-property 
+            name="username" 
+            column="USERNAME" 
+            type="java.lang.String"
+            length="4000"
+        />
+        <key-property 
+            name="password" 
+            column="PASSWORD" 
+            type="java.lang.String"
+            length="4000"
+        />
+        <key-property 
+            name="usertype" 
+            column="USERTYPE" 
+            type="java.lang.String"
+            length="4000"
+        />
+    </composite-id>    
+
+
+    <!-- Associations -->
+    <!-- derived association(s) for compound key -->
+    <!-- end of derived association(s) -->
+  
+
+</class>
+</hibernate-mapping>

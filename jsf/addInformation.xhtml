@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ice="http://www.icesoft.com/icefaces/component">
+  <h:head>
+     <ice:outputStyle href="../css/xp/xp.css" />
+     <ice:outputStyle href="../css/calendar-tas.css"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+	<title>Attendance Management Add Info Page!</title>
+	<title></title>
+	</h:head>
+
+	<h:body>
+			<h:form id="addInfoForm" rendered="true" >
+				<h:messages style="color:red"></h:messages>
+				<br>
+				</br>
+
+				<ice:panelGrid id="panelgrid_addInfo" rendered="true"  columns="2">
+		<!--
+
+			-->
+			<ice:commandButton id="addStudent" 	value="Add Student" rendered="true" action="#{addInfoBean.addStudent}" />
+
+			<ice:commandButton id="addTeacher" 	value="Add Teacher" rendered="true" action="#{addInfoBean.addTeacher}" />
+			<!--
+		</ice:form>
+
+			-->
+			</ice:panelGrid>
+			<br>
+			</br>
+			<br>
+			</br>
+
+			<!--<ice:form id="logout">-->
+			<ice:commandButton id="logoutInfo" 	value="LOGOUT" rendered="true" action="#{logoutBean.logoutAction}" />
+			<!--</ice:form>-->
+
+			</h:form>
+	</h:body>
+</html>
+

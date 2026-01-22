@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.0.xsd">
+
+
+	<bean id="springId"
+		class="org.apache.commons.dbcp.BasicDataSource">
+		<property name="driverClassName">
+			<value>oracle.jdbc.driver.OracleDriver</value>
+                       
+		</property>
+		<property name="url">
+			<value>jdbc:oracle:thin:@localhost:1521:XE</value>
+		</property>
+		<property name="username">
+			<value>Kalyan</value>
+		</property>
+		<property name="password">
+			<value>admin</value>
+		</property>
+	</bean>
+	<bean id="sessionFactory"
+		class="org.springframework.orm.hibernate3.LocalSessionFactoryBean">
+		<property name="hibernateProperties" >
+			<props>
+				<prop key="hibernate.dialect">
+                                    org.hibernate.dialect.Oracle9Dialect
+					
+				</prop>
+				<prop key="hibernate.show_sql">true</prop>
+            </props>
+		</property>
+		<!--<property name="configLocation">
+        <value>WEB-INF/hibernate.cfg.xml</value>
+    </property>-->
+
+		<property name="mappingResources">
+		<list>
+			<value>model/Admin.hbm.xml</value>
+			<value>model/Attendance.hbm.xml</value>
+			<value>model/Student.hbm.xml</value>
+			<value>model/Subject.hbm.xml</value>
+			<value>model/Teacher.hbm.xml</value>
+		</list>
+		</property>
+		<property name="dataSource">
+			<ref bean="springId" />
+		</property>
+		</bean>
+
+
+
+	<bean name="hibernateTrMgr"
+		class="org.springframework.orm.hibernate3.HibernateTransactionManager">
+		<property name="sessionFactory">
+			<ref bean="sessionFactory" />
+		</property>
+	</bean>
+
+
+	<bean name="abstractRead" lazy-init="true"
+		class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean">
+		<property name="transactionManager">
+			<ref bean="hibernateTrMgr" />
+		</property>
+		<property name="transactionAttributeSource">
+			<bean
+				class="org.springframework.transaction.interceptor.MatchAlwaysTransactionAttributeSource" />
+		</property>
+	</bean>
+
+	<bean name="abstractSimpleWrite" lazy-init="true"
+		class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean">
+		<property name="transactionManager">
+			<ref bean="hibernateTrMgr" />
+		</property>
+		<property name="transactionAttributeSource">
+			<bean
+				class="org.springframework.transaction.interceptor.MatchAlwaysTransactionAttributeSource">
+				<property name="transactionAttribute">
+					<ref bean="simpleWriteTrAttr" />
+				</property>
+			</bean>
+		</property>
+	</bean>
+	<bean id="simpleWriteTrAttr"
+		class="org.springframework.transaction.interceptor.DefaultTransactionAttribute">
+		<property name="propagationBehaviorName">
+			<value>PROPAGATION_REQUIRED</value>
+		</property>
+		<property name="isolationLevelName">
+			<value>ISOLATION_DEFAULT</value>
+		</property>
+	</bean>
+	<!-- END: TRANSACTIONS -->
+
+
+	<bean id="serviceLocator" class="root.ServiceLocator" >
+		<property name="attenManLookService">
+			<ref bean="attenManLookServiceImpl" />
+		</property>
+	</bean>
+
+
+
+	<bean id="attenManLookServiceImpl"
+		 parent="abstractSimpleWrite">
+		<property name="target">
+		<bean  class="root.AttenManLookServiceImpl">
+		<property name="adminDAO">
+			<ref bean="adminDAO" />
+		</property>
+		<property name="attendanceDAO">
+			<ref bean="attendanceDAO" />
+		</property>
+		<property name="studentDAO">
+			<ref bean="studentDAO" />
+		</property>
+		<property name="subjectDAO">
+			<ref bean="subjectDAO" />
+		</property>
+		<property name="teacherDAO">
+			<ref bean="teacherDAO" />
+		</property>
+		</bean>
+		</property>
+	</bean>
+
+	<bean id="adminDAO" class="model.AdminDAO">
+		<property name="sessionFactory">
+			<ref bean="sessionFactory" />
+		</property>
+	</bean>
+
+	<bean id="attendanceDAO" class="model.AttendanceDAO">
+		<property name="sessionFactory">
+			<ref bean="sessionFactory" />
+		</property>
+	</bean>
+
+	<bean id="studentDAO" class="model.StudentDAO">
+		<property name="sessionFactory">
+			<ref bean="sessionFactory" />
+		</property>
+	</bean>
+
+	<bean id="subjectDAO" class="model.SubjectDAO">
+		<property name="sessionFactory">
+			<ref bean="sessionFactory" />
+		</property>
+	</bean>
+
+	<bean id="teacherDAO" class="model.TeacherDAO">
+		<property name="sessionFactory">
+			<ref bean="sessionFactory" />
+		</property>
+	</bean>
+
+
+
+</beans>
+
+
+
+

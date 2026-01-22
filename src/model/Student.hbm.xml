@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 2.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-2.0.dtd" >
+    
+<hibernate-mapping>
+<!-- 
+    Created by the Middlegen Hibernate plugin 2.1
+
+    http://boss.bekk.no/boss/middlegen/
+    http://www.hibernate.org/
+-->
+
+<class 
+    name="model.Student" 
+    table="STUDENT"
+>
+
+    <id
+        name="studentid"
+        type="java.math.BigDecimal"
+        column="STUDENTID"
+    >
+        <generator class="assigned" />
+    </id>
+
+    <property
+        name="studentname"
+        type="java.lang.String"
+        column="STUDENTNAME"
+        length="4000"
+    />
+    <property
+        name="course"
+        type="java.lang.String"
+        column="COURSE"
+        length="4000"
+    />
+    <property
+        name="semester"
+        type="java.lang.String"
+        column="SEMESTER"
+        length="3000"
+    >
+        <meta attribute="beans-property-type">constrained</meta>
+    </property>
+
+    <!-- Associations -->
+  
+
+</class>
+</hibernate-mapping>

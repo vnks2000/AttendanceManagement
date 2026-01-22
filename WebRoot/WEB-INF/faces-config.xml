@@ -1,0 +1,357 @@
+
+<!-- <faces-config> -->
+
+<faces-config xmlns="http://java.sun.com/xml/ns/javaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
+                                  http://java.sun.com/xml/ns/javaee/web-facesconfig_2_0.xsd"
+              version="2.0">
+
+	<application>
+    <variable-resolver>org.springframework.web.jsf.DelegatingVariableResolver</variable-resolver>
+ 	</application>
+
+	 <!-- <application>
+        <view-handler>
+            com.icesoft.faces.facelets.D2DFaceletViewHandler
+        </view-handler>
+    </application>
+  -->
+
+	<managed-bean>
+		<managed-bean-name>renderManager</managed-bean-name>
+		<managed-bean-class>
+			com.icesoft.faces.async.render.RenderManager
+		</managed-bean-class>
+		<managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>userBean</managed-bean-name>
+		<managed-bean-class>
+			root.UserBean
+		</managed-bean-class>
+		<managed-bean-scope>view</managed-bean-scope>
+		<managed-property>
+      <property-name>serviceLocator</property-name>
+      <value>#{serviceLocator}</value>
+    </managed-property>
+	<managed-property>
+			<property-name>init</property-name>
+			<value>true</value>
+	</managed-property>
+
+    </managed-bean>
+
+    <managed-bean>
+		<managed-bean-name>addInfoBean</managed-bean-name>
+		<managed-bean-class>
+			root.AddInfoBean
+		</managed-bean-class>
+		<managed-bean-scope>view</managed-bean-scope>
+		<managed-property>
+      <property-name>serviceLocator</property-name>
+      <value>#{serviceLocator}</value>
+    </managed-property>
+	<managed-property>
+			<property-name>init</property-name>
+			<value>true</value>
+	</managed-property>
+
+    </managed-bean>
+
+	 <managed-bean>
+		<managed-bean-name>addViewAttendance</managed-bean-name>
+		<managed-bean-class>
+			root.AddViewAttendance
+		</managed-bean-class>
+		<managed-bean-scope>view</managed-bean-scope>
+		<managed-property>
+      <property-name>serviceLocator</property-name>
+      <value>#{serviceLocator}</value>
+    </managed-property>
+	<managed-property>
+			<property-name>init</property-name>
+			<value>true</value>
+	</managed-property>
+
+    </managed-bean>
+
+    <managed-bean>
+		<managed-bean-name>userFormBean</managed-bean-name>
+		<managed-bean-class>
+			root.UserFormBean
+		</managed-bean-class>
+		<managed-bean-scope>view</managed-bean-scope>
+		<managed-property>
+      <property-name>serviceLocator</property-name>
+      <value>#{serviceLocator}</value>
+    </managed-property>
+	<managed-property>
+			<property-name>init</property-name>
+			<value>true</value>
+	</managed-property>
+
+    </managed-bean>
+
+    <managed-bean>
+		<managed-bean-name>logoutBean</managed-bean-name>
+		<managed-bean-class>
+			root.LogoutBean
+		</managed-bean-class>
+		<managed-bean-scope>view</managed-bean-scope>
+		<managed-property>
+      <property-name>serviceLocator</property-name>
+      <value>#{serviceLocator}</value>
+    </managed-property>
+	<managed-property>
+			<property-name>init</property-name>
+			<value>true</value>
+	</managed-property>
+
+    </managed-bean>
+
+
+
+	<navigation-rule>
+		<from-view-id>/jsf/userLogin.xhtml</from-view-id>
+		<navigation-case>
+			<from-action>
+				#{userBean.loginUser}
+			</from-action>
+			<from-outcome>invalid</from-outcome>
+			<to-view-id>/jsf/userLogin.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+		<navigation-case>
+			<from-action>
+				#{userBean.loginUser}
+			</from-action>
+			<from-outcome>valida</from-outcome>
+			<to-view-id>/jsf/addInformation.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+				<navigation-case>
+			<from-action>
+				#{userBean.loginUser}
+			</from-action>
+			<from-outcome>validu</from-outcome>
+			<to-view-id>/jsf/userForm.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+	</navigation-rule>
+
+	<navigation-rule>
+	<from-view-id>/jsf/addInformation.xhtml</from-view-id>
+		<navigation-case>
+			<from-action>
+				#{addInfoBean.addStudent}
+			</from-action>
+			<from-outcome>studentform</from-outcome>
+			<to-view-id>/jsf/studentInformation.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+		<navigation-case>
+			<from-action>
+				#{addInfoBean.addTeacher}
+			</from-action>
+			<from-outcome>teacherform</from-outcome>
+			<to-view-id>/jsf/teacherInformation.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+		<navigation-case>
+			<from-action>
+				#{logoutBean.logoutAction}
+			</from-action>
+			<from-outcome>invalid</from-outcome>
+			<to-view-id>/jsf/userLogin.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+
+		</navigation-rule>
+
+		<navigation-rule>
+	<from-view-id>/jsf/studentInformation.xhtml</from-view-id>
+		<navigation-case>
+			<from-action>
+				#{addInfoBean.cancel}
+			</from-action>
+			<from-outcome>addInfoForm</from-outcome>
+			<to-view-id>/jsf/addInformation.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+		<navigation-case>
+			<from-action>
+				#{addInfoBean.uploadStudent}
+			</from-action>
+			<from-outcome>addInfoForm</from-outcome>
+			<to-view-id>/jsf/addInformation.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+
+		</navigation-rule>
+
+		<navigation-rule>
+	<from-view-id>/jsf/teacherInformation.xhtml</from-view-id>
+		<navigation-case>
+			<from-action>
+				#{addInfoBean.cancel}
+			</from-action>
+			<from-outcome>addInfoForm</from-outcome>
+			<to-view-id>/jsf/addInformation.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+		<navigation-case>
+			<from-action>
+				#{addInfoBean.uploadTeacher}
+			</from-action>
+			<from-outcome>addInfoForm</from-outcome>
+			<to-view-id>/jsf/addInformation.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+
+		</navigation-rule>
+
+
+
+		<navigation-rule>
+	<from-view-id>/jsf/userForm.xhtml</from-view-id>
+		<navigation-case>
+			<from-action>
+				#{userFormBean.attendance}
+			</from-action>
+			<from-outcome>attendance</from-outcome>
+			<to-view-id>/jsf/attendance.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+		<navigation-case>
+			<from-action>
+				#{userFormBean.report}
+			</from-action>
+			<from-outcome>report</from-outcome>
+			<to-view-id>/jsf/report.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+		<navigation-case>
+			<from-action>
+				#{userFormBean.semester}
+			</from-action>
+			<from-outcome>report</from-outcome>
+			<to-view-id>/jsf/semester.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+		<navigation-case>
+			<from-action>
+				#{logoutBean.logoutAction}
+			</from-action>
+			<from-outcome>invalid</from-outcome>
+			<to-view-id>/jsf/userLogin.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+
+		</navigation-rule>
+
+
+
+
+
+		<navigation-rule>
+	<from-view-id>/jsf/attendance.xhtml</from-view-id>
+		<navigation-case>
+			<from-action>
+				#{addViewAttendance.cancel}
+			</from-action>
+			<from-outcome>userForm</from-outcome>
+			<to-view-id>/jsf/userForm.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+		<navigation-case>
+			<from-action>
+				#{addViewAttendance.uploadAttendance}
+			</from-action>
+			<from-outcome>uploadAttendance</from-outcome>
+			<to-view-id>/jsf/userForm.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+		</navigation-rule>
+		<navigation-rule>
+		<from-view-id>/jsf/report.xhtml</from-view-id>
+		<navigation-case>
+			<from-action>
+				#{addViewAttendance.okAttendance}
+			</from-action>
+			<from-outcome>userForm</from-outcome>
+			<to-view-id>/jsf/userForm.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+
+		</navigation-rule>
+
+
+	<!--
+
+	<from-view-id>/jsf/attendance.jspx</from-view-id>
+
+		<navigation-case>
+			<from-action>
+				#{addViewAttendance.viewDetails}
+			</from-action>
+			<from-outcome>viewDetails</from-outcome>
+			<to-view-id>/jsf/attendance.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+		</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/jsf/userLogin.jspx</from-view-id>
+		<navigation-case>
+			<from-action>
+				#{userBean.loginUser}
+			</from-action>
+			<from-outcome>invalid</from-outcome>
+			<to-view-id>/jsf/userLogin.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+		<navigation-case>
+			<from-action>
+				#{userBean.loginUser}
+			</from-action>
+			<from-outcome>valida</from-outcome>
+			<to-view-id>/jsf/addInformation.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+				<navigation-case>
+			<from-action>
+				#{userBean.loginUser}
+			</from-action>
+			<from-outcome>validu</from-outcome>
+			<to-view-id>/jsf/userForm.faces</to-view-id>
+			<redirect></redirect>
+		</navigation-case>
+
+	</navigation-rule>
+
+-->
+	<converter>
+		<converter-id>noNullStringConvertor</converter-id>
+		<converter-class>
+			root.NoNullString
+		</converter-class>
+	</converter>
+
+
+	</faces-config>

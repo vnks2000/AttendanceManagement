@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+	<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ice="http://www.icesoft.com/icefaces/component">
+	 <h:head>
+             <ice:outputStyle href="../css/xp/xp.css"/>
+     <ice:outputStyle href="../css/calendar-tas.css" />
+
+
+	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+	<title>Attendance Management Add Teacher Info Page!</title>
+	<title></title>
+	</h:head>
+
+	<h:body>
+			<h:form id="addTeacherInfoForm"  rendered="true">
+				<h:messages style="color:red"></h:messages>
+				<br>
+				</br>
+
+				<ice:panelGrid id="panelgrid_addteacherInfo" rendered="true"  columns="2">
+		<!--<ice:form id="form3">
+				<ice:inputText value="#{itembean.contentURL}"
+											binding="#{itembean.inputcontentURL}"></ice:inputText>
+
+			-->
+			<ice:outputLabel value="Teacher Id" rendered="true"></ice:outputLabel>
+			<ice:inputText id="Teacherid" 	value="#{addInfoBean.teacherID}"
+											binding="#{addInfoBean.inputteacherID}" rendered="true" disabled="true"/>
+
+			<ice:outputLabel value="Teacher Name" rendered="true"></ice:outputLabel>
+			<ice:inputText id="Teachertname" 	value="#{addInfoBean.teacherName}"
+											binding="#{addInfoBean.inputteacherName}" rendered="true" />
+
+
+						</ice:panelGrid>
+
+
+				<ice:panelGrid id="panelgrid_uploadteacherInfo" rendered="true"  columns="3">
+						<ice:commandButton id="saveTeacher" 	value="Save" rendered="true" action="#{addInfoBean.uploadTeacher}" />
+						<ice:commandButton value="Clear" action="#{addInfoBean.clear}"></ice:commandButton>
+						<ice:commandButton id="cancel" 	value="Cancel" rendered="true" action="#{addInfoBean.cancel}" />
+				</ice:panelGrid>
+
+			</h:form>
+	</h:body>
+</html>
+
+

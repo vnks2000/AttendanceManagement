@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+	<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ice="http://www.icesoft.com/icefaces/component">
+	<h:head>
+            <ice:outputStyle href="../css/xp/xp.css" />
+     <ice:outputStyle href="../css/calendar-tas.css" />
+
+	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+	<title>Attendance Management Add Attendance Page!</title>
+	<title></title>
+	</h:head>
+
+	<h:body>
+			<h:form id="attendanceForm" rendered="true">
+				<h:messages style="color:red"></h:messages>
+				<br>
+				</br>
+
+				<ice:panelGrid id="panelgrid_attendanceForm" rendered="true"  columns="3">
+		<!--<ice:form id="form3">
+
+			-->
+			<ice:selectOneMenu binding="#{addViewAttendance.itemSubject}"
+					valueChangeListener="#{addViewAttendance.itemsSubjectListener}" partialSubmit="true" >
+				<f:selectItems value="#{addViewAttendance.itemsSubject}" />
+			</ice:selectOneMenu>
+
+			<ice:selectOneMenu binding="#{addViewAttendance.itemMonth}"
+					valueChangeListener="#{addViewAttendance.itemsMonthListener}" partialSubmit="true" >
+				<f:selectItems value="#{addViewAttendance.itemsMonth}" />
+			</ice:selectOneMenu>
+
+			<ice:commandButton id="viewDetails" 	partialSubmit="true" value="View Details" rendered="true" action="#{addViewAttendance.viewDetails}" />
+			</ice:panelGrid>
+
+
+		<ice:panelTabSet>
+<!--
+
+				<ice:form id="dataTable_f" partialSubmit="true">
+				<ice:panelGrid id="panelgrid_dataTableInfo" rendered="true"  columns="1">-->
+				<ice:panelTab>
+			<ice:dataTable id="dataTable_lb" var="itemData"
+			scrollable="#{addViewAttendance.scrollingEnabled}"
+					scrollHeight="238px" columnWidths="80px,190px"
+							value="#{addViewAttendance.itemList}"
+						binding="#{addViewAttendance.myDataTable}"
+								style="width:70%" >
+
+								<h:column>
+									<f:facet name="header">
+										<h:outputText value="Checked #" />
+									</f:facet>
+									<h:selectBooleanCheckbox value="#{itemData.cbCheck}" valueChangeListener="#{addViewAttendance.checkBoxState}"/>
+								</h:column>
+
+								<h:column>
+									<f:facet name="header">
+										<h:outputText value="StudentName" />
+									</f:facet>
+									<h:outputText value="#{itemData.studentName}" />
+								</h:column>
+
+							</ice:dataTable>
+
+
+
+			<br>
+			</br>
+			<br>
+			</br>
+
+			<!--<ice:form id="formpanelgridupload">
+			--><ice:panelGrid id ="savclat" columns="3">
+
+						<ice:commandButton id="saveattendance" 	type="submit" partialSubmit="true" value="Save"  action="#{addViewAttendance.uploadAttendance}" ></ice:commandButton>
+						<ice:commandButton id="clearattend" type="reset" partialSubmit="true" value="Clear"  action="#{addViewAttendance.clear}"></ice:commandButton>
+						<ice:commandButton id="attendcancel" 	type="submit"  partialSubmit="true" value="Cancel"   action="#{addViewAttendance.cancel}" ></ice:commandButton>
+				</ice:panelGrid>
+				</ice:panelTab>
+			</ice:panelTabSet>
+			</h:form>
+	</h:body>
+</html>
+
+

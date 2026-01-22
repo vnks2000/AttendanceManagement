@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+"-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.bytecode.use_reflection_optimizer">false</property>
+
+        <property name="hibernate.tables.ADMIN.base-class-name">Admin</property>
+
+        <property name="hibernate.tables.ADMIN.columns.PASSWORD.java-name">password</property>
+
+        <property name="hibernate.tables.ADMIN.columns.PASSWORD.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.ADMIN.columns.USERNAME.java-name">username</property>
+
+        <property name="hibernate.tables.ADMIN.columns.USERNAME.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.ADMIN.columns.USERTYPE.java-name">usertype</property>
+
+        <property name="hibernate.tables.ADMIN.columns.USERTYPE.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.ATTENDANCE.base-class-name">Attendance</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.MONTH.java-name">month</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.MONTH.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.SEMESTER.beanpropertytype">constrained</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.SEMESTER.java-name">semester</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.SEMESTER.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.STATUS.java-name">status</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.STATUS.java-type">java.math.BigDecimal</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.STUDENTNAME.java-name">studentname</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.STUDENTNAME.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.SUBJECTNAME.beanpropertytype">constrained</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.SUBJECTNAME.columnspecialty">property</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.SUBJECTNAME.java-name">subjectname</property>
+
+        <property name="hibernate.tables.ATTENDANCE.columns.SUBJECTNAME.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.ATTENDANCE.keygenerator">assigned</property>
+
+        <property name="hibernate.tables.STUDENT.base-class-name">Student</property>
+
+        <property name="hibernate.tables.STUDENT.columns.COURSE.java-name">course</property>
+
+        <property name="hibernate.tables.STUDENT.columns.COURSE.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.STUDENT.columns.SEMESTER.beanpropertytype">constrained</property>
+
+        <property name="hibernate.tables.STUDENT.columns.SEMESTER.columnspecialty">property</property>
+
+        <property name="hibernate.tables.STUDENT.columns.SEMESTER.java-name">semester</property>
+
+        <property name="hibernate.tables.STUDENT.columns.SEMESTER.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.STUDENT.columns.STUDENTID.java-name">studentid</property>
+
+        <property name="hibernate.tables.STUDENT.columns.STUDENTID.java-type">java.math.BigDecimal</property>
+
+        <property name="hibernate.tables.STUDENT.columns.STUDENTNAME.java-name">studentname</property>
+
+        <property name="hibernate.tables.STUDENT.columns.STUDENTNAME.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.STUDENT.keygenerator">assigned</property>
+
+        <property name="hibernate.tables.SUBJECT.base-class-name">Subject</property>
+
+        <property name="hibernate.tables.SUBJECT.columns.CODE.java-name">code</property>
+
+        <property name="hibernate.tables.SUBJECT.columns.CODE.java-type">java.math.BigDecimal</property>
+
+        <property name="hibernate.tables.SUBJECT.columns.SEMESTER.columnspecialty">property</property>
+
+        <property name="hibernate.tables.SUBJECT.columns.SEMESTER.java-name">semester</property>
+
+        <property name="hibernate.tables.SUBJECT.columns.SEMESTER.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.SUBJECT.columns.SUBJECTNAME.beanpropertytype">constrained</property>
+
+        <property name="hibernate.tables.SUBJECT.columns.SUBJECTNAME.columnspecialty">property</property>
+
+        <property name="hibernate.tables.SUBJECT.columns.SUBJECTNAME.java-name">subjectname</property>
+
+        <property name="hibernate.tables.SUBJECT.columns.SUBJECTNAME.java-type">java.lang.String</property>
+
+        <property name="hibernate.tables.SUBJECT.keygenerator">assigned</property>
+
+        <property name="hibernate.tables.TEACHER.base-class-name">Teacher</property>
+
+        <property name="hibernate.tables.TEACHER.columns.TEACHERID.java-name">teacherid</property>
+
+        <property name="hibernate.tables.TEACHER.columns.TEACHERID.java-type">java.math.BigDecimal</property>
+
+        <property name="hibernate.tables.TEACHER.columns.TEACHERNAME.java-name">teachername</property>
+
+        <property name="hibernate.tables.TEACHER.columns.TEACHERNAME.java-type">java.lang.String</property>
+    </session-factory>
+</hibernate-configuration>
+

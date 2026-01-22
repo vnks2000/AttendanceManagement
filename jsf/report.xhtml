@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+	<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ice="http://www.icesoft.com/icefaces/component">
+	<h:head>
+            <ice:outputStyle href="../css/xp/xp.css" />
+     <ice:outputStyle href="../css/calendar-tas.css" />
+
+	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+	<title>Attendance Management Attendance Ststus Page!</title>
+	<title></title>
+	</h:head>
+
+	<h:body>
+	<h:form id="attendanceStatusForm" rendered="true">
+		<h:messages style="color:red"></h:messages>
+		<br></br>
+		<br></br>
+
+		<ice:panelGrid id="panelgrid_attendanceStstusForm" rendered="true"
+			columns="3">
+			<!--<ice:form id="form3">
+
+			-->
+			<ice:selectOneMenu binding="#{addViewAttendance.itemsStatusSubject}"
+				valueChangeListener="#{addViewAttendance.itemsStatusSubjectListener}"
+				partialSubmit="true">
+				<f:selectItems value="#{addViewAttendance.itemStatusSubject}" />
+			</ice:selectOneMenu>
+
+			<ice:selectOneMenu binding="#{addViewAttendance.itemStatusMonth}"
+				valueChangeListener="#{addViewAttendance.itemsStatusMonthListener}"
+				partialSubmit="true">
+				<f:selectItems value="#{addViewAttendance.itemsStatusMonth}" />
+			</ice:selectOneMenu>
+
+			<ice:commandButton id="viewStatus" partialSubmit="true"
+				value="View Status" rendered="true"
+				action="#{addViewAttendance.viewStatus}" />
+		</ice:panelGrid>
+
+
+		<ice:panelTabSet>
+			<!--
+
+				<ice:form id="dataTable_g" partialSubmit="true">
+				<ice:panelGrid id="panelgrid_dataTableSInfo" rendered="true"  columns="1">-->
+			<ice:panelTab>
+				<ice:dataTable id="dataTable_sf" var="itemData"
+					scrollable="#{addViewAttendance.scrollingEnabled}"
+					scrollHeight="238px" columnWidths="80px,190px"
+					value="#{addViewAttendance.staList}"
+					binding="#{addViewAttendance.myStatusDataTable}" style="width:70%">
+
+
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="StudentName" />
+						</f:facet>
+						<h:outputText value="#{itemData.studentName}" />
+					</h:column>
+
+					<h:column>
+						<f:facet name="header">
+							<h:outputText
+								value="Status"/>
+									</f:facet>
+									<h:outputText value="#{itemData.status}" />
+								</h:column>
+
+
+							</ice:dataTable>
+
+
+
+			<br>
+			</br>
+			<br>
+			</br>
+			<!--
+			<ice:form id="formpanelgridupload">  -->
+			<ice:panelGrid id ="savclat" columns="1" >
+
+						<ice:commandButton id="okattendance" 	type="submit" partialSubmit="true" value="OK"  action="#{addViewAttendance.okAttendance}" ></ice:commandButton>
+
+				</ice:panelGrid>
+
+			</ice:panelTab>
+		</ice:panelTabSet>
+	</h:form>
+	</h:body>
+	</html>
+
